@@ -1,0 +1,263 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://scripts/ui/MainMenu.gd" type="Script" id=1]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0.1, 0.1, 0.2, 0.8 )
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 0.12549, 0.12549, 0.25098, 0.901961 )
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 0.5, 0.5 )
+
+[node name="Background" type="ColorRect" parent="ParallaxBackground/ParallaxLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = 1280.0
+margin_bottom = 720.0
+color = Color( 0.0392157, 0.0509804, 0.12549, 1 )
+
+[node name="MainContainer" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -200.0
+margin_top = -200.0
+margin_right = 200.0
+margin_bottom = 200.0
+custom_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="MainContainer"]
+margin_right = 400.0
+margin_bottom = 31.0
+custom_colors/font_color = Color( 0.729412, 0.556863, 0.87451, 1 )
+custom_colors/font_outline_modulate = Color( 0.317647, 0.207843, 0.498039, 1 )
+custom_colors/font_color_shadow = Color( 0.0980392, 0.054902, 0.235294, 1 )
+custom_constants/shadow_offset_x = 2
+custom_constants/shadow_offset_y = 2
+text = "SOULS OF THE AETHER"
+align = 1
+
+[node name="Subtitle" type="Label" parent="MainContainer"]
+margin_top = 51.0
+margin_right = 400.0
+margin_bottom = 65.0
+custom_colors/font_color = Color( 0.611765, 0.537255, 0.756863, 1 )
+text = "A journey through dimensions"
+align = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainContainer"]
+margin_top = 85.0
+margin_right = 400.0
+margin_bottom = 89.0
+
+[node name="Spacer" type="Control" parent="MainContainer"]
+margin_top = 109.0
+margin_right = 400.0
+margin_bottom = 139.0
+rect_min_size = Vector2( 0, 30 )
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainContainer"]
+margin_top = 159.0
+margin_right = 400.0
+margin_bottom = 283.0
+custom_constants/separation = 16
+
+[node name="NewGameButton" type="Button" parent="MainContainer/MenuButtons"]
+margin_right = 400.0
+margin_bottom = 20.0
+text = "New Game"
+
+[node name="LoadGameButton" type="Button" parent="MainContainer/MenuButtons"]
+margin_top = 36.0
+margin_right = 400.0
+margin_bottom = 56.0
+text = "Load Game"
+
+[node name="OptionsButton" type="Button" parent="MainContainer/MenuButtons"]
+margin_top = 72.0
+margin_right = 400.0
+margin_bottom = 92.0
+text = "Options"
+
+[node name="QuitButton" type="Button" parent="MainContainer/MenuButtons"]
+margin_top = 108.0
+margin_right = 400.0
+margin_bottom = 128.0
+text = "Quit"
+
+[node name="SaveSlotsPanel" type="Panel" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -300.0
+margin_top = -200.0
+margin_right = 300.0
+margin_bottom = 200.0
+custom_styles/panel = SubResource( 1 )
+
+[node name="Label" type="Label" parent="SaveSlotsPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -41.0
+margin_top = 16.0
+margin_right = 41.0
+margin_bottom = 30.0
+text = "Select Save Slot"
+align = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SaveSlotsPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 50.0
+margin_right = -20.0
+margin_bottom = -50.0
+
+[node name="SaveSlots" type="VBoxContainer" parent="SaveSlotsPanel/ScrollContainer"]
+margin_right = 560.0
+custom_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="SaveSlotsPanel"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -40.0
+margin_top = -40.0
+margin_right = 40.0
+margin_bottom = -16.0
+text = "Back"
+
+[node name="OptionsPanel" type="Panel" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -200.0
+margin_top = -150.0
+margin_right = 200.0
+margin_bottom = 150.0
+custom_styles/panel = SubResource( 2 )
+
+[node name="Label" type="Label" parent="OptionsPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -41.0
+margin_top = 16.0
+margin_right = 41.0
+margin_bottom = 30.0
+text = "Options"
+align = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 50.0
+margin_right = -20.0
+margin_bottom = -50.0
+custom_constants/separation = 16
+
+[node name="MusicVolume" type="HBoxContainer" parent="OptionsPanel/VBoxContainer"]
+margin_right = 360.0
+margin_bottom = 16.0
+
+[node name="Label" type="Label" parent="OptionsPanel/VBoxContainer/MusicVolume"]
+margin_top = 1.0
+margin_right = 120.0
+margin_bottom = 15.0
+rect_min_size = Vector2( 120, 0 )
+text = "Music Volume:"
+
+[node name="HSlider" type="HSlider" parent="OptionsPanel/VBoxContainer/MusicVolume"]
+margin_left = 124.0
+margin_right = 360.0
+margin_bottom = 16.0
+size_flags_horizontal = 3
+min_value = -40.0
+max_value = 0.0
+value = -10.0
+
+[node name="SFXVolume" type="HBoxContainer" parent="OptionsPanel/VBoxContainer"]
+margin_top = 32.0
+margin_right = 360.0
+margin_bottom = 48.0
+
+[node name="Label" type="Label" parent="OptionsPanel/VBoxContainer/SFXVolume"]
+margin_top = 1.0
+margin_right = 120.0
+margin_bottom = 15.0
+rect_min_size = Vector2( 120, 0 )
+text = "SFX Volume:"
+
+[node name="HSlider" type="HSlider" parent="OptionsPanel/VBoxContainer/SFXVolume"]
+margin_left = 124.0
+margin_right = 360.0
+margin_bottom = 16.0
+size_flags_horizontal = 3
+min_value = -40.0
+max_value = 0.0
+value = -10.0
+
+[node name="Fullscreen" type="HBoxContainer" parent="OptionsPanel/VBoxContainer"]
+margin_top = 64.0
+margin_right = 360.0
+margin_bottom = 88.0
+
+[node name="Label" type="Label" parent="OptionsPanel/VBoxContainer/Fullscreen"]
+margin_top = 5.0
+margin_right = 120.0
+margin_bottom = 19.0
+rect_min_size = Vector2( 120, 0 )
+text = "Fullscreen:"
+
+[node name="CheckBox" type="CheckBox" parent="OptionsPanel/VBoxContainer/Fullscreen"]
+margin_left = 124.0
+margin_right = 148.0
+margin_bottom = 24.0
+
+[node name="BackButton" type="Button" parent="OptionsPanel"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -40.0
+margin_top = -40.0
+margin_right = 40.0
+margin_bottom = -16.0
+text = "Back"
+
+[node name="VersionLabel" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 16.0
+margin_top = -30.0
+margin_right = 144.0
+margin_bottom = -16.0
+custom_colors/font_color = Color( 0.513726, 0.513726, 0.627451, 1 )
+text = "v0.1.0"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="."]

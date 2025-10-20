@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Souls of the Aether</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, user-scalable=no">
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #111;
+                overflow: hidden;
+            }
+            
+            #canvas {
+                display: block;
+                margin: 0;
+                color: white;
+            }
+            
+            #canvas:focus {
+                outline: none;
+            }
+            
+            .godot {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                color: #e0e0e0;
+                background-color: #111111;
+                background-image: linear-gradient(to bottom, #3b3943 0%, #2d2d36 100%);
+                border: 1px solid #222;
+                box-shadow: 0px 0px 16px #111;
+            }
+            
+            /* Status display */
+            #status {
+                position: absolute;
+                left: 0;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+            }
+            
+            #status-progress {
+                width: 50%;
+                height: 16px;
+                margin: 10px;
+                border: 1px solid #444;
+                padding: 2px;
+                background-color: #222;
+                border-radius: 8px;
+            }
+            
+            #status-progress-inner {
+                height: 100%;
+                width: 0;
+                box-sizing: border-box;
+                transition: width 0.5s linear;
+                background-color: #5d4c7a;
+                background-image: linear-gradient(45deg, #7a4c6b 0%, #5d4c7a 100%);
+                border-radius: 6px;
+            }
+            
+            #status-text {
+                color: #e0e0e0;
+                text-align: center;
+                margin: 0px;
+                font-size: 18px;
+            }
+            
+            @media only screen and (max-width: 600px) {
+                #status-progress {
+                    width: 80%;
+                }
+            }
+            
+            /* Game title */
+            .game-title {
+                font-size: 32px;
+                font-weight: bold;
+                margin-bottom: 20px;
+                color: #e0e0e0;
+                text-shadow: 0px 0px 10px rgba(136, 71, 255, 0.5);
+            }
+            
+            /* Loading animation */
+            .spinner {
+                width: 40px;
+                height: 40px;
+                margin: 20px auto;
+                border: 4px solid rgba(255, 255, 255, 0.1);
+                border-left-color: #7a4c6b;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="status">
+            <div class="game-title">Souls of the Aether</div>
+            <div id="status-progress">
+                <div id="status-progress-inner"></div>
+            </div>
+            <div id="status-text">Downloading...</div>
+            <div class="spinner"></div>
+        </div>
+        
+        <canvas id="canvas"></canvas>
+        
+        <script src="$GODOT_URL"></script>
+        <script>
+            var engine = new Engine($GODOT_CONFIG);
+            engine.startGame();
+            
+            // Mobile browser optimizations
+            function preventBehavior(e) {
+                e.preventDefault();
+            }
+            
+            document.addEventListener("touchmove", preventBehavior, { passive: false });
+            
+            // Progress display during loading
+            engine.setProgressFunc(function(current, total) {
+                var percent = current * 100 / total;
+                document.getElementById('status-progress-inner').style.width = percent + '%';
+                document.getElementById('status-text').innerHTML = 'Loading... ' + Math.floor(percent) + '%';
+            });
+            
+            engine.setProgressEnd(function() {
+                document.getElementById('status').style.display = 'none';
+            });
+        </script>
+    </body>
+</html>

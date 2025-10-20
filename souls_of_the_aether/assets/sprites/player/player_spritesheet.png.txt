@@ -1,0 +1,10 @@
+; This is a placeholder for the player spritesheet
+; In a real project, this would be an actual PNG image
+; with sprite frames for animations
+; 
+; The image would be a grid with rows for:
+; - Idle animation
+; - Running animation
+; - Jump/Fall animations
+; - Attack animations
+; - Hurt/Death animations
